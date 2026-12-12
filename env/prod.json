@@ -1,0 +1,7 @@
+{
+  "ENV": "prod",
+  "CATALOGUE_HOST": "openlibrary.org",
+  "COLLECTION_HOST": "6b1d29127373e3cd83ecf86e.mockapi.io",
+  "COLLECTION_PATH": "/api/v1",
+  "AUTH_HOST": "dummyjson.com"
+}
