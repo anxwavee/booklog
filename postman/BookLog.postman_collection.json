@@ -1,0 +1,154 @@
+{
+  "info": {
+    "name": "BookLog",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Open Library (catalogue)",
+      "item": [
+        {
+          "name": "1 Search books",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "https://openlibrary.org/search.json?q=dune&limit=5&fields=key,title,author_name,first_publish_year,cover_i,edition_count"
+          }
+        },
+        {
+          "name": "2 Book detail (work)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "https://openlibrary.org/works/OL893414W.json"
+          }
+        },
+        {
+          "name": "3 Not found (404)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "https://openlibrary.org/works/OL0000000W.json"
+          }
+        }
+      ]
+    },
+    {
+      "name": "MockAPI (my diary)",
+      "item": [
+        {
+          "name": "4 Create entry (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "https://6b1d29127373e3cd83ecf86e.mockapi.io/api/v1/entries",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"bookKey\": \"/works/OL893414W\",\n  \"title\": \"Dune\",\n  \"author\": \"Frank Herbert\",\n  \"status\": \"read\",\n  \"loggedOn\": \"2026-12-12T00:00:00.000Z\",\n  \"coverId\": 11481354,\n  \"rating\": 4.5,\n  \"review\": \"Spice must flow.\",\n  \"liked\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "5 List entries",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "https://6b1d29127373e3cd83ecf86e.mockapi.io/api/v1/entries"
+          }
+        },
+        {
+          "name": "6 Update entry 1",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "https://6b1d29127373e3cd83ecf86e.mockapi.io/api/v1/entries/1",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rating\": 5,\n  \"review\": \"Even better the second time.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "7 Delete entry 1",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "https://6b1d29127373e3cd83ecf86e.mockapi.io/api/v1/entries/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dummyjson (login)",
+      "item": [
+        {
+          "name": "8 Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "https://dummyjson.com/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"emilys\",\n  \"password\": \"emilyspass\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
